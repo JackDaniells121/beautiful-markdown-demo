@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="2373" viewBox="0 0 756 2373" role="img" aria-label="AI summary">
+<title>AI summary</title>
+<g font-family="'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14">
+<rect x="0.5" y="0.5" width="755" height="2372" rx="10" fill="#f8f8f8" stroke="#b0b0b0" stroke-opacity="0.5"/>
+<text x="16.8" y="57" fill="#bc05bc" font-weight="700" text-decoration="underline" xml:space="preserve">PR Summary — Token-bucket rate limiting</text>
+<text x="16.8" y="99" fill="#3b3b3b" font-weight="700" xml:space="preserve">Goal:</text>
+<text x="58.8" y="99" fill="#3b3b3b" xml:space="preserve"> replace the fixed-window counter with a per-key token bucket and expose standard</text>
+<text x="16.8" y="120" fill="#3b3b3b" xml:space="preserve">rate limit headers. </text>
+<rect x="184.8" y="108" width="84" height="17" rx="3" fill="#8e6716"/>
+<text x="184.8" y="120" fill="#f8f8f8" font-weight="700" xml:space="preserve"> INFERENCE</text>
+<text x="16.8" y="162" fill="#5e6000" font-weight="700" xml:space="preserve">Changes</text>
+<text x="16.8" y="204" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="204" fill="#3b3b3b" xml:space="preserve">Added </text>
+<text x="84" y="204" fill="#006c02" xml:space="preserve">TokenBucket</text>
+<text x="176.4" y="204" fill="#3b3b3b" xml:space="preserve"> in </text>
+<text x="210" y="204" fill="#006c02" xml:space="preserve">src/limiter.ts</text>
+<text x="327.6" y="204" fill="#3b3b3b" xml:space="preserve"> with lazy refill — no background timer</text>
+<text x="16.8" y="225" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="225" fill="#3b3b3b" xml:space="preserve">Wired middleware into </text>
+<text x="218.4" y="225" fill="#006c02" xml:space="preserve">POST /v1/messages</text>
+<text x="361.2" y="225" fill="#3b3b3b" xml:space="preserve"> and </text>
+<text x="403.2" y="225" fill="#006c02" xml:space="preserve">POST /v1/embeddings</text>
+<text x="16.8" y="246" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="246" fill="#3b3b3b" xml:space="preserve">Replaced </text>
+<text x="109.2" y="246" fill="#006c02" xml:space="preserve">X-RateLimit-*</text>
+<text x="218.4" y="246" fill="#3b3b3b" xml:space="preserve"> with RFC 9331 </text>
+<text x="344.4" y="246" fill="#006c02" xml:space="preserve">RateLimit-*</text>
+<text x="436.8" y="246" fill="#3b3b3b" xml:space="preserve"> headers</text>
+<text x="16.8" y="267" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="267" fill="#3b3b3b" xml:space="preserve">24 new unit tests, 3 integration tests</text>
+<text x="16.8" y="309" fill="#6d6d6d" xml:space="preserve">420 ms</text>
+<text x="75.6" y="309" fill="#6d6d6d" xml:space="preserve">→</text>
+<text x="92.4" y="309" fill="#3b3b3b" font-weight="700" xml:space="preserve">180 ms</text>
+<text x="151.2" y="309" fill="#6d6d6d" xml:space="preserve">(−57%)</text>
+<text x="210" y="309" fill="#676767" xml:space="preserve">p95 latency</text>
+<text x="302.4" y="309" fill="#6d6d6d" xml:space="preserve"> │ 1.2k rps</text>
+<text x="403.2" y="309" fill="#6d6d6d" xml:space="preserve">→</text>
+<text x="420" y="309" fill="#3b3b3b" font-weight="700" xml:space="preserve">2.4k rps</text>
+<text x="495.6" y="309" fill="#6d6d6d" xml:space="preserve">(+100%)</text>
+<text x="562.8" y="309" fill="#676767" xml:space="preserve">Sustained throughput</text>
+<text x="16.8" y="330" fill="#3b3b3b" font-weight="700" xml:space="preserve">38%</text>
+<text x="50.4" y="330" fill="#676767" xml:space="preserve">p99 error budget used</text>
+<text x="16.8" y="372" fill="#436868" xml:space="preserve">┃ </text>
+<text x="33.6" y="372" fill="#436868" font-weight="700" xml:space="preserve">ⓘ Note</text>
+<text x="16.8" y="393" fill="#436868" xml:space="preserve">┃ </text>
+<text x="33.6" y="393" fill="#3b3b3b" xml:space="preserve">Existing clients keep working: old headers are still sent for one minor release</text>
+<text x="16.8" y="414" fill="#436868" xml:space="preserve">┃ </text>
+<text x="33.6" y="414" fill="#3b3b3b" xml:space="preserve">behind </text>
+<text x="92.4" y="414" fill="#006c02" xml:space="preserve">LEGACY_RATE_LIMIT_HEADERS=1</text>
+<text x="319.2" y="414" fill="#3b3b3b" xml:space="preserve">.</text>
+<text x="16.8" y="456" fill="#8e6716" xml:space="preserve">┃ </text>
+<text x="33.6" y="456" fill="#8e6716" font-weight="700" xml:space="preserve">⚠ Breaking change</text>
+<text x="16.8" y="477" fill="#8e6716" xml:space="preserve">┃ </text>
+<text x="33.6" y="477" fill="#006c02" xml:space="preserve">X-RateLimit-Limit</text>
+<text x="176.4" y="477" fill="#3b3b3b" xml:space="preserve"> is no longer a decimal string; use </text>
+<text x="478.8" y="477" fill="#006c02" xml:space="preserve">RateLimit-Limit</text>
+<text x="604.8" y="477" fill="#3b3b3b" xml:space="preserve">. Update SDKs</text>
+<text x="16.8" y="498" fill="#8e6716" xml:space="preserve">┃ </text>
+<text x="33.6" y="498" fill="#3b3b3b" xml:space="preserve">pinned to </text>
+<text x="117.6" y="498" fill="#006c02" xml:space="preserve">@acme/client@&lt;3.2.0</text>
+<text x="277.2" y="498" fill="#3b3b3b" xml:space="preserve">.</text>
+<text x="16.8" y="540" fill="#5e6000" font-weight="700" xml:space="preserve">Rollout</text>
+<text x="16.8" y="582" fill="#497549" font-weight="700" xml:space="preserve">✓ 1. </text>
+<text x="58.8" y="582" fill="#3b3b3b" xml:space="preserve">Add limiter module and tests</text>
+<text x="16.8" y="603" fill="#497549" font-weight="700" xml:space="preserve">✓ 2. </text>
+<text x="58.8" y="603" fill="#3b3b3b" xml:space="preserve">Wire middleware behind </text>
+<text x="252" y="603" fill="#006c02" xml:space="preserve">RATE_LIMIT_V2</text>
+<text x="361.2" y="603" fill="#3b3b3b" xml:space="preserve"> flag</text>
+<text x="16.8" y="624" fill="#a24e4e" font-weight="700" xml:space="preserve">✗ 3. </text>
+<text x="58.8" y="624" fill="#3b3b3b" xml:space="preserve">Soak test on 8 vCPU (throughput plateau at 2.1k rps)</text>
+<text x="16.8" y="645" fill="#676767" font-weight="700" xml:space="preserve">○ 4. </text>
+<text x="58.8" y="645" fill="#3b3b3b" xml:space="preserve">Flip flag to default-on in production</text>
+<text x="16.8" y="687" fill="#3b3b3b" font-weight="700" xml:space="preserve">▾ Full benchmark output</text>
+<text x="33.6" y="708" fill="#676767" xml:space="preserve">```text</text>
+<text x="50.4" y="729" fill="#497549" xml:space="preserve">Requests      [total, rate, throughput]         6000, 1000.02, 999.71</text>
+<text x="50.4" y="750" fill="#497549" xml:space="preserve">Duration      [total, attack, wait]             6s, 5.999s, 1.2ms</text>
+<text x="50.4" y="771" fill="#497549" xml:space="preserve">Latencies     [mean, 50, 95, 99, max]           2.1ms, 1.8ms, 3.4ms, 6.2ms, 19.1ms</text>
+<text x="33.6" y="792" fill="#676767" xml:space="preserve">```</text>
+<text x="16.8" y="834" fill="#5e6000" font-weight="700" xml:space="preserve">Implementation notes</text>
+<text x="16.8" y="876" fill="#497549" xml:space="preserve">1. </text>
+<text x="42" y="876" fill="#3b3b3b" xml:space="preserve">Refill is computed from the wall clock on each acquire, so a bucket costs two</text>
+<text x="42" y="897" fill="#3b3b3b" xml:space="preserve">fields: </text>
+<text x="109.2" y="897" fill="#006c02" xml:space="preserve">tokens</text>
+<text x="159.6" y="897" fill="#3b3b3b" xml:space="preserve"> and </text>
+<text x="201.6" y="897" fill="#006c02" xml:space="preserve">updatedAt</text>
+<text x="16.8" y="918" fill="#497549" xml:space="preserve">2. </text>
+<text x="42" y="918" fill="#3b3b3b" xml:space="preserve">Rejected requests return </text>
+<text x="252" y="918" fill="#006c02" xml:space="preserve">429</text>
+<text x="277.2" y="918" fill="#3b3b3b" xml:space="preserve"> with </text>
+<text x="327.6" y="918" fill="#006c02" xml:space="preserve">Retry-After</text>
+<text x="420" y="918" fill="#3b3b3b" xml:space="preserve"> rounded up to whole seconds</text>
+<text x="16.8" y="939" fill="#497549" xml:space="preserve">3. </text>
+<text x="42" y="939" fill="#3b3b3b" xml:space="preserve">Keys are hashed with </text>
+<text x="218.4" y="939" fill="#006c02" xml:space="preserve">sha256(apiKey)</text>
+<text x="336" y="939" fill="#3b3b3b" xml:space="preserve"> before hitting the bucket map</text>
+<text x="16.8" y="981" fill="#6d6d6d" xml:space="preserve">┌─────────┬─────────┬───────────────────────────┬───────────────────────────┐</text>
+<text x="16.8" y="1002" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1002" fill="#5e6000" font-weight="700" xml:space="preserve">Setting</text>
+<text x="92.4" y="1002" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="117.6" y="1002" fill="#5e6000" font-weight="700" xml:space="preserve">Default</text>
+<text x="176.4" y="1002" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="201.6" y="1002" fill="#5e6000" font-weight="700" xml:space="preserve">Env override</text>
+<text x="411.6" y="1002" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="436.8" y="1002" fill="#5e6000" font-weight="700" xml:space="preserve">Notes</text>
+<text x="646.8" y="1002" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1023" fill="#6d6d6d" xml:space="preserve">├─────────┼─────────┼───────────────────────────┼───────────────────────────┤</text>
+<text x="16.8" y="1044" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1044" fill="#3b3b3b" xml:space="preserve">Burst</text>
+<text x="92.4" y="1044" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="134.4" y="1044" fill="#006c02" xml:space="preserve">60</text>
+<text x="176.4" y="1044" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="201.6" y="1044" fill="#006c02" xml:space="preserve">RATE_LIMIT_BURST</text>
+<text x="411.6" y="1044" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="436.8" y="1044" fill="#3b3b3b" xml:space="preserve">Max tokens per key</text>
+<text x="646.8" y="1044" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1065" fill="#6d6d6d" xml:space="preserve">├─────────┼─────────┼───────────────────────────┼───────────────────────────┤</text>
+<text x="16.8" y="1086" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1086" fill="#3b3b3b" xml:space="preserve">Refill</text>
+<text x="92.4" y="1086" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="134.4" y="1086" fill="#006c02" xml:space="preserve">1/s</text>
+<text x="176.4" y="1086" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="201.6" y="1086" fill="#006c02" xml:space="preserve">RATE_LIMIT_REFILL_PER_SEC</text>
+<text x="411.6" y="1086" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="436.8" y="1086" fill="#3b3b3b" xml:space="preserve">Fractional tokens allowed</text>
+<text x="646.8" y="1086" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1107" fill="#6d6d6d" xml:space="preserve">├─────────┼─────────┼───────────────────────────┼───────────────────────────┤</text>
+<text x="16.8" y="1128" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1128" fill="#3b3b3b" xml:space="preserve">Window</text>
+<text x="92.4" y="1128" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="142.8" y="1128" fill="#3b3b3b" xml:space="preserve">—</text>
+<text x="176.4" y="1128" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="201.6" y="1128" fill="#3b3b3b" xml:space="preserve">—</text>
+<text x="411.6" y="1128" fill="#6d6d6d" xml:space="preserve"> │ </text>
+<text x="436.8" y="1128" fill="#3b3b3b" xml:space="preserve">Removed; no fixed window</text>
+<text x="646.8" y="1128" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1149" fill="#6d6d6d" xml:space="preserve">└─────────┴─────────┴───────────────────────────┴───────────────────────────┘</text>
+<text x="16.8" y="1191" fill="#497549" xml:space="preserve">┃ </text>
+<text x="33.6" y="1191" fill="#497549" font-weight="700" xml:space="preserve">💡</text>
+<text x="50.4" y="1191" fill="#497549" font-weight="700" xml:space="preserve"> Migration</text>
+<text x="16.8" y="1212" fill="#497549" xml:space="preserve">┃ </text>
+<text x="33.6" y="1212" fill="#3b3b3b" xml:space="preserve">Run </text>
+<text x="67.2" y="1212" fill="#006c02" xml:space="preserve">bun run migrate:rate-limit</text>
+<text x="285.6" y="1212" fill="#3b3b3b" xml:space="preserve"> to backfill counters, then redeploy. Takes ~40 s on</text>
+<text x="16.8" y="1233" fill="#497549" xml:space="preserve">┃ </text>
+<text x="33.6" y="1233" fill="#3b3b3b" xml:space="preserve">production.</text>
+<text x="16.8" y="1275" fill="#6d6d6d" xml:space="preserve">╭─ </text>
+<text x="42" y="1275" fill="#436868" font-weight="700" xml:space="preserve">Reliability</text>
+<text x="134.4" y="1275" fill="#6d6d6d" xml:space="preserve"> ───────────────────╮</text>
+<text x="361.2" y="1275" fill="#6d6d6d" xml:space="preserve">╭─ </text>
+<text x="386.4" y="1275" fill="#436868" font-weight="700" xml:space="preserve">Observability</text>
+<text x="495.6" y="1275" fill="#6d6d6d" xml:space="preserve"> ─────────────────────╮</text>
+<text x="16.8" y="1296" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1296" fill="#497549" xml:space="preserve">• </text>
+<text x="50.4" y="1296" fill="#3b3b3b" xml:space="preserve">No timer per key</text>
+<text x="294" y="1296" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="361.2" y="1296" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="378" y="1296" fill="#497549" xml:space="preserve">• </text>
+<text x="394.8" y="1296" fill="#006c02" xml:space="preserve">rate_limit_remaining</text>
+<text x="562.8" y="1296" fill="#3b3b3b" xml:space="preserve"> gauge</text>
+<text x="672" y="1296" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1317" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1317" fill="#497549" xml:space="preserve">• </text>
+<text x="50.4" y="1317" fill="#3b3b3b" xml:space="preserve">O(1) acquire</text>
+<text x="294" y="1317" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="361.2" y="1317" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="378" y="1317" fill="#497549" xml:space="preserve">• </text>
+<text x="394.8" y="1317" fill="#006c02" xml:space="preserve">rate_limit_rejected_total</text>
+<text x="604.8" y="1317" fill="#3b3b3b" xml:space="preserve"> counter</text>
+<text x="672" y="1317" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1338" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="33.6" y="1338" fill="#497549" xml:space="preserve">• </text>
+<text x="50.4" y="1338" fill="#3b3b3b" xml:space="preserve">Bounded map with LRU eviction</text>
+<text x="294" y="1338" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="361.2" y="1338" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="378" y="1338" fill="#497549" xml:space="preserve">• </text>
+<text x="394.8" y="1338" fill="#3b3b3b" xml:space="preserve">Structured logs with hashed key</text>
+<text x="672" y="1338" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="16.8" y="1359" fill="#6d6d6d" xml:space="preserve">╰─────────────────────────────────╯</text>
+<text x="361.2" y="1359" fill="#6d6d6d" xml:space="preserve">│ </text>
+<text x="394.8" y="1359" fill="#3b3b3b" xml:space="preserve">prefix</text>
+<text x="672" y="1359" fill="#6d6d6d" xml:space="preserve"> │</text>
+<text x="361.2" y="1380" fill="#6d6d6d" xml:space="preserve">╰─────────────────────────────────────╯</text>
+<text x="16.8" y="1422" fill="#5e6000" font-weight="700" xml:space="preserve">Example</text>
+<text x="16.8" y="1464" fill="#676767" xml:space="preserve">```diff</text>
+<text x="33.6" y="1485" fill="#a24e4e" xml:space="preserve">- resp.setHeader(&quot;X-RateLimit-Remaining&quot;, remaining);</text>
+<text x="33.6" y="1506" fill="#497549" xml:space="preserve">+ resp.setHeader(&quot;RateLimit-Remaining&quot;, remaining);</text>
+<text x="33.6" y="1527" fill="#497549" xml:space="preserve">+ resp.setHeader(&quot;RateLimit-Reset&quot;, resetSeconds);</text>
+<text x="16.8" y="1548" fill="#676767" xml:space="preserve">```</text>
+<rect x="16.8" y="1578" width="33.6" height="17" rx="3" fill="#436868"/>
+<text x="16.8" y="1590" fill="#f8f8f8" font-weight="700" xml:space="preserve">curl</text>
+<text x="16.8" y="1611" fill="#676767" xml:space="preserve">```bash</text>
+<text x="33.6" y="1632" fill="#001080" xml:space="preserve">curl</text>
+<text x="75.6" y="1632" fill="#000000" xml:space="preserve">-</text>
+<text x="84" y="1632" fill="#001080" xml:space="preserve">i</text>
+<text x="100.8" y="1632" fill="#000000" xml:space="preserve">-</text>
+<text x="109.2" y="1632" fill="#1b7791" xml:space="preserve">H</text>
+<text x="126" y="1632" fill="#A31515" xml:space="preserve">&quot;Authorization: Bearer $TOKEN&quot;</text>
+<text x="386.4" y="1632" fill="#000000" xml:space="preserve">\</text>
+<text x="50.4" y="1653" fill="#000000" xml:space="preserve">-</text>
+<text x="58.8" y="1653" fill="#001080" xml:space="preserve">d</text>
+<text x="75.6" y="1653" fill="#A31515" xml:space="preserve">&apos;{&quot;model&quot;:&quot;fast&quot;,&quot;input&quot;:&quot;hi&quot;}&apos;</text>
+<text x="344.4" y="1653" fill="#000000" xml:space="preserve">\</text>
+<text x="50.4" y="1674" fill="#001080" xml:space="preserve">http</text>
+<text x="84" y="1674" fill="#000000" xml:space="preserve">://</text>
+<text x="109.2" y="1674" fill="#001080" xml:space="preserve">localhost</text>
+<text x="184.8" y="1674" fill="#000000" xml:space="preserve">:</text>
+<text x="193.2" y="1674" fill="#007e52" xml:space="preserve">3000</text>
+<text x="226.8" y="1674" fill="#000000" xml:space="preserve">/</text>
+<text x="235.2" y="1674" fill="#001080" xml:space="preserve">v1</text>
+<text x="252" y="1674" fill="#000000" xml:space="preserve">/</text>
+<text x="260.4" y="1674" fill="#001080" xml:space="preserve">messages</text>
+<text x="16.8" y="1695" fill="#676767" xml:space="preserve">```</text>
+<rect x="16.8" y="1725" width="84" height="17" rx="3" fill="#436868"/>
+<text x="16.8" y="1737" fill="#f8f8f8" font-weight="700" xml:space="preserve">TypeScript</text>
+<text x="16.8" y="1758" fill="#676767" xml:space="preserve">```ts</text>
+<text x="33.6" y="1779" fill="#0000FF" xml:space="preserve">const</text>
+<text x="84" y="1779" fill="#001080" xml:space="preserve">res</text>
+<text x="117.6" y="1779" fill="#000000" xml:space="preserve">=</text>
+<text x="134.4" y="1779" fill="#0000FF" xml:space="preserve">await</text>
+<text x="184.8" y="1779" fill="#795E26" xml:space="preserve">fetch</text>
+<text x="226.8" y="1779" fill="#000000" xml:space="preserve">(</text>
+<text x="235.2" y="1779" fill="#A31515" xml:space="preserve">&quot;/v1/messages&quot;</text>
+<text x="352.8" y="1779" fill="#000000" xml:space="preserve">,</text>
+<text x="369.6" y="1779" fill="#000000" xml:space="preserve">{</text>
+<text x="50.4" y="1800" fill="#001080" xml:space="preserve">method</text>
+<text x="100.8" y="1800" fill="#000000" xml:space="preserve">:</text>
+<text x="117.6" y="1800" fill="#A31515" xml:space="preserve">&quot;POST&quot;</text>
+<text x="168" y="1800" fill="#000000" xml:space="preserve">,</text>
+<text x="50.4" y="1821" fill="#001080" xml:space="preserve">headers</text>
+<text x="109.2" y="1821" fill="#000000" xml:space="preserve">:</text>
+<text x="126" y="1821" fill="#000000" xml:space="preserve">{</text>
+<text x="142.8" y="1821" fill="#1b7791" xml:space="preserve">Authorization</text>
+<text x="252" y="1821" fill="#000000" xml:space="preserve">:</text>
+<text x="268.8" y="1821" fill="#A31515" xml:space="preserve">`Bearer ${token}`</text>
+<text x="420" y="1821" fill="#000000" xml:space="preserve">},</text>
+<text x="50.4" y="1842" fill="#001080" xml:space="preserve">body</text>
+<text x="84" y="1842" fill="#000000" xml:space="preserve">:</text>
+<text x="100.8" y="1842" fill="#1b7791" xml:space="preserve">JSON</text>
+<text x="134.4" y="1842" fill="#000000" xml:space="preserve">.</text>
+<text x="142.8" y="1842" fill="#795E26" xml:space="preserve">stringify</text>
+<text x="218.4" y="1842" fill="#000000" xml:space="preserve">({</text>
+<text x="243.6" y="1842" fill="#001080" xml:space="preserve">model</text>
+<text x="285.6" y="1842" fill="#000000" xml:space="preserve">:</text>
+<text x="302.4" y="1842" fill="#A31515" xml:space="preserve">&quot;fast&quot;</text>
+<text x="352.8" y="1842" fill="#000000" xml:space="preserve">,</text>
+<text x="369.6" y="1842" fill="#001080" xml:space="preserve">input</text>
+<text x="411.6" y="1842" fill="#000000" xml:space="preserve">:</text>
+<text x="428.4" y="1842" fill="#A31515" xml:space="preserve">&quot;hi&quot;</text>
+<text x="470.4" y="1842" fill="#000000" xml:space="preserve">}),</text>
+<text x="33.6" y="1863" fill="#000000" xml:space="preserve">});</text>
+<text x="33.6" y="1884" fill="#001080" xml:space="preserve">console</text>
+<text x="92.4" y="1884" fill="#000000" xml:space="preserve">.</text>
+<text x="100.8" y="1884" fill="#795E26" xml:space="preserve">log</text>
+<text x="126" y="1884" fill="#000000" xml:space="preserve">(</text>
+<text x="134.4" y="1884" fill="#001080" xml:space="preserve">res</text>
+<text x="159.6" y="1884" fill="#000000" xml:space="preserve">.</text>
+<text x="168" y="1884" fill="#001080" xml:space="preserve">headers</text>
+<text x="226.8" y="1884" fill="#000000" xml:space="preserve">.</text>
+<text x="235.2" y="1884" fill="#795E26" xml:space="preserve">get</text>
+<text x="260.4" y="1884" fill="#000000" xml:space="preserve">(</text>
+<text x="268.8" y="1884" fill="#A31515" xml:space="preserve">&quot;RateLimit-Remaining&quot;</text>
+<text x="445.2" y="1884" fill="#000000" xml:space="preserve">));</text>
+<text x="16.8" y="1905" fill="#676767" xml:space="preserve">```</text>
+<text x="16.8" y="1947" fill="#6d6d6d" xml:space="preserve">├── </text>
+<text x="50.4" y="1947" fill="#436868" font-weight="700" xml:space="preserve">src/</text>
+<text x="16.8" y="1968" fill="#6d6d6d" xml:space="preserve">│   ├── </text>
+<text x="84" y="1968" fill="#3b3b3b" xml:space="preserve">limiter.ts</text>
+<text x="16.8" y="1989" fill="#6d6d6d" xml:space="preserve">│   ├── </text>
+<text x="84" y="1989" fill="#3b3b3b" xml:space="preserve">limiter.test.ts</text>
+<text x="16.8" y="2010" fill="#6d6d6d" xml:space="preserve">│   └── </text>
+<text x="84" y="2010" fill="#436868" font-weight="700" xml:space="preserve">middleware/</text>
+<text x="16.8" y="2031" fill="#6d6d6d" xml:space="preserve">│       └── </text>
+<text x="117.6" y="2031" fill="#3b3b3b" xml:space="preserve">rate-limit.ts</text>
+<text x="16.8" y="2052" fill="#6d6d6d" xml:space="preserve">└── </text>
+<text x="50.4" y="2052" fill="#436868" font-weight="700" xml:space="preserve">docs/</text>
+<text x="16.8" y="2073" fill="#6d6d6d" xml:space="preserve">    └── </text>
+<text x="84" y="2073" fill="#3b3b3b" xml:space="preserve">rate-limits.md</text>
+<rect x="16.8" y="2103" width="50.4" height="17" rx="3" fill="#436868"/>
+<text x="16.8" y="2115" fill="#f8f8f8" font-weight="700" xml:space="preserve">Before</text>
+<rect x="386.4" y="2103" width="42" height="17" rx="3" fill="#436868"/>
+<text x="386.4" y="2115" fill="#f8f8f8" font-weight="700" xml:space="preserve">After</text>
+<text x="16.8" y="2136" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="2136" fill="#3b3b3b" xml:space="preserve">Fixed window per minute</text>
+<text x="386.4" y="2136" fill="#497549" xml:space="preserve">• </text>
+<text x="403.2" y="2136" fill="#3b3b3b" xml:space="preserve">Continuous refill</text>
+<text x="16.8" y="2157" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="2157" fill="#006c02" xml:space="preserve">X-RateLimit-*</text>
+<text x="142.8" y="2157" fill="#3b3b3b" xml:space="preserve"> headers</text>
+<text x="386.4" y="2157" fill="#497549" xml:space="preserve">• </text>
+<text x="403.2" y="2157" fill="#3b3b3b" xml:space="preserve">RFC 9331 headers</text>
+<text x="16.8" y="2178" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="2178" fill="#3b3b3b" xml:space="preserve">Burst of 2x allowed at window edge</text>
+<text x="386.4" y="2178" fill="#497549" xml:space="preserve">• </text>
+<text x="403.2" y="2178" fill="#3b3b3b" xml:space="preserve">Burst capped by bucket size</text>
+<text x="16.8" y="2220" fill="#497549" xml:space="preserve">H(t) = \min(B,\ H(t-1) + r \cdot \Delta t)</text>
+<text x="16.8" y="2262" fill="#5e6000" font-weight="700" xml:space="preserve">Verification</text>
+<text x="16.8" y="2304" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="2304" fill="#006c02" xml:space="preserve">bun test src/limiter.test.ts</text>
+<text x="268.8" y="2304" fill="#3b3b3b" xml:space="preserve"> — 27 passed</text>
+<text x="16.8" y="2325" fill="#497549" xml:space="preserve">• </text>
+<text x="33.6" y="2325" fill="#006c02" xml:space="preserve">bun run bench</text>
+<text x="142.8" y="2325" fill="#3b3b3b" xml:space="preserve"> — p95 improved 420 ms → 180 ms</text>
+</g>
+</svg>
